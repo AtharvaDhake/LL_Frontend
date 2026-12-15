@@ -1,311 +1,190 @@
-import  { useState } from "react";
-import { Link } from "react-router-dom";
-import SearchBar from "../Common/SearchBar";
-import CartDrawer from "../Layout/CartDrawer";
-import { IoMdClose } from "react-icons/io";
-import {
-  HiOutlineUser,
-  HiOutlineShoppingBag,
-  HiBars3BottomRight
-} from "react-icons/hi2";
 import { useSelector } from "react-redux";
+import { useNavigate, Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
+import {
+  LuSearch,
+  LuUserRound,
+  LuShoppingBag,
+  LuMenu,
+  LuChevronDown,
+  LuGift,
+  LuArrowRight,
+} from "react-icons/lu";
+import { shop, detail, ages, adventures, useShop, matches } from "../../catalog";
+import { Brand, Modal, Art } from "../UI";
 
-
-const Navbar = () => {
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [navDrawerOpen, setNavDrawerOpen] = useState(false);
-  const { user } = useSelector((state) => state.auth);
-  const { cart } = useSelector((state) => state.cart);
-  
-  const cartItemCount = cart?.products?.reduce((total, product) => total + product.quantity, 0) || 0;
-
-  const toggleNavDrawer = () => {
-    setNavDrawerOpen(!navDrawerOpen);
-  };
-
-  const [expandedMenu, setExpandedMenu] = useState({});
-
-  const toggleMenu = (menu) => {
-    setExpandedMenu((prev) => ({ ...prev, [menu]: !prev[menu] }));
-  };
-
-
-  const toggleCartDrawer = () => {
-    setDrawerOpen(!drawerOpen);
-  };
-
+function Search() {
+  const { kits, setPanel } = useShop();
+  const [term, setTerm] = useState("");
+  const navigate = useNavigate();
+  const results = term.trim() ? kits.filter((k) => matches(k, term)).slice(0, 5) : [];
   return (
-    <>
-      <nav className="container mx-auto flex md:grid md:grid-cols-3 items-center justify-between py-4 px-6 relative">
-        {/* Left - Logo */}
-        <div className="text-2xl md:text-3xl font-bold md:justify-self-start">
-          <Link to="/">Learning Lounge</Link>
-        </div>
-
-        {/* Center - Navigation Links */}
-        <div className="hidden md:flex items-center space-x-8 justify-center md:justify-self-center relative z-50">
-          
-          {/* Shop By Skill */}
-          <div className="relative group">
-            <button className="text-gray-700 hover:text-black text-sm font-medium uppercase transition-colors cursor-default focus:outline-none py-2">
-              Shop By Skill
-            </button>
-            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white shadow-xl rounded-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 p-4 z-50">
-              <div className="flex flex-col space-y-2">
-                {[
-                  "Cognitive Development",
-                  "Language & Literacy",
-                  "Numeracy & Counting",
-                  "Sensory & Visual Skills",
-                  "Fine Motor Skills"
-                ].map((skill) => (
-                  <Link 
-                    key={skill}
-                    to={`/collections/all?skill=${encodeURIComponent(skill)}`}
-                    className="text-gray-600 hover:text-primary hover:bg-red-50 px-2 py-1 rounded transition-colors text-sm"
-                  >
-                    {skill}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Shop By Age */}
-          <div className="relative group">
-            <button className="text-gray-700 hover:text-black text-sm font-medium uppercase transition-colors cursor-default focus:outline-none py-2">
-              Shop By Age
-            </button>
-             <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-48 bg-white shadow-xl rounded-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 p-4 z-50">
-              <div className="flex flex-col space-y-2">
-                {[
-                  "Toddlers (2-4)",
-                  "Preschoolers (4-6)",
-                  "Early School-Age (6-8)"
-                ].map((age) => (
-                  <Link 
-                    key={age}
-                    to={`/collections/all?age=${encodeURIComponent(age)}`}
-                    className="text-gray-600 hover:text-primary hover:bg-red-50 px-2 py-1 rounded transition-colors text-sm"
-                  >
-                    {age}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Shop By Activity */}
-          <div className="relative group">
-            <button className="text-gray-700 hover:text-black text-sm font-medium uppercase transition-colors cursor-default focus:outline-none py-2">
-              Shop By Activity
-            </button>
-            <div className="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-64 bg-white shadow-xl rounded-lg border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 p-4 z-50">
-              <div className="flex flex-col space-y-2 max-h-96 overflow-y-auto custom-scrollbar">
-                {[
-                  "Sorting & Placing",
-                  "Matching & Recognizing",
-                  "Tracing & Pre-Writing",
-                  "Lacing & Beading",
-                  "Puzzling & Patterning",
-                  "Counting & Stacking",
-                  "Spelling & Storytelling",
-                  "Sensory Touch & Feel",
-                  "Practical Life Skills",
-                  "Letter & Language Basics"
-                ].map((activity) => (
-                   <Link 
-                    key={activity}
-                    to={`/collections/all?activity=${encodeURIComponent(activity)}`}
-                    className="text-gray-600 hover:text-primary hover:bg-red-50 px-2 py-1 rounded transition-colors text-sm"
-                  >
-                    {activity}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Shop All */}
-          <div className="relative z-50">
-            <Link 
-              to="/collections/all" 
-              className="text-gray-700 hover:text-black text-sm font-medium uppercase transition-colors py-2 inline-block pointer-events-auto cursor-pointer"
-            >
-              Shop All
-            </Link>
-          </div>
-
-        </div>
-
-        {/* Right - Icons */}
-        <div className="flex items-center space-x-4 md:justify-self-end">
-          {user ? (
-            <>
-              {user.role === 'admin' && (
-                <Link to="/admin" className="block px-3 py-1 rounded-md bg-black text-white text-sm font-medium hover:bg-gray-800 transition-colors">
-                  Admin
-                </Link>
-              )}
-              <Link to="/profile" className="hover:text-black">
-                <HiOutlineUser className="h-6 w-6 text-gray-700" />
-              </Link>
-            </>
-          ) : (
-            <Link to="/login" className="hover:text-black">
-              <HiOutlineUser className="h-6 w-6 text-gray-700" />
-            </Link>
-          )}
-          
-          <button
-            onClick={toggleCartDrawer}
-            className="relative hover:text-black"
-          >
-            <HiOutlineShoppingBag className="h-6 w-6 text-gray-700" />
-            {cartItemCount > 0 && (
-              <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full px-2 py-0.5">
-                {cartItemCount}
-              </span>
-            )}
-          </button>
-          {/* Search */}
-          <div className="overflow-hidden">
-            <SearchBar />
-          </div>
-          <button onClick={toggleNavDrawer} className="md:hidden">
-            <HiBars3BottomRight className="h-6 w-6 text-gray-700" />
-          </button>
-        </div>
-      </nav>
-      <CartDrawer drawerOpen={drawerOpen} toggleCartDrawer={toggleCartDrawer} />
-      
-      {/* Mobile Navigation */}
-      <div
-        className={`fixed top-0 left-0 w-3/4 sm:w-1/2 md:w-1/3 h-full bg-white shadow-lg transform transition-transform duration-300 z-50 overflow-y-auto ${
-          navDrawerOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+    <Modal title="Find a kit" close={() => setPanel("")}>
+      <form
+        className="line-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          navigate(shop("search", term.trim()));
+          setPanel("");
+        }}
       >
-        <div className="flex justify-end p-4">
-          <button onClick={toggleNavDrawer}>
-            <IoMdClose className="h-6 w-6 text-gray-600" />
-          </button>
-        </div>
-        <div className="p-4">
-          <h2 className="text-xl font-semibold mb-4">Menu</h2>
-          <nav className="space-y-4">
-            
-            {/* Mobile Shop By Skill */}
-            <div className="border-b border-gray-100 pb-2">
-                 <button 
-                    onClick={() => toggleMenu('skills')}
-                    className="flex justify-between items-center w-full py-2 text-gray-800 hover:text-black font-medium text-lg uppercase"
-                 >
-                    Shop By Skill
-                    <span className="text-xl">{expandedMenu['skills'] ? '-' : '+'}</span>
-                 </button>
-                 {expandedMenu['skills'] && (
-                     <div className="pl-4 space-y-2 pb-2 mt-2 bg-gray-50 rounded-lg p-2">
-                        {[
-                          "Cognitive Development",
-                          "Language & Literacy",
-                          "Numeracy & Counting",
-                          "Sensory & Visual Skills",
-                          "Fine Motor Skills"
-                        ].map((skill) => (
-                          <Link 
-                            key={skill}
-                            to={`/collections/all?skill=${encodeURIComponent(skill)}`}
-                            onClick={toggleNavDrawer}
-                            className="block text-sm text-gray-600 hover:text-primary py-1 border-b border-gray-200 last:border-0"
-                          >
-                            {skill}
-                          </Link>
-                        ))}
-                     </div>
-                 )}
-            </div>
-
-            {/* Mobile Shop By Age */}
-            <div className="border-b border-gray-100 pb-2">
-                 <button 
-                    onClick={() => toggleMenu('ages')}
-                    className="flex justify-between items-center w-full py-2 text-gray-800 hover:text-black font-medium text-lg uppercase"
-                 >
-                    Shop By Age
-                    <span className="text-xl">{expandedMenu['ages'] ? '-' : '+'}</span>
-                 </button>
-                 {expandedMenu['ages'] && (
-                     <div className="pl-4 space-y-2 pb-2 mt-2 bg-gray-50 rounded-lg p-2">
-                        {[
-                          "Toddlers (2-4)",
-                          "Preschoolers (4-6)",
-                          "Early School-Age (6-8)"
-                        ].map((age) => (
-                          <Link 
-                            key={age}
-                            to={`/collections/all?age=${encodeURIComponent(age)}`}
-                            onClick={toggleNavDrawer}
-                            className="block text-sm text-gray-600 hover:text-primary py-1 border-b border-gray-200 last:border-0"
-                          >
-                            {age}
-                          </Link>
-                        ))}
-                     </div>
-                 )}
-            </div>
-
-             {/* Mobile Shop By Activity */}
-             <div className="border-b border-gray-100 pb-2">
-                 <button 
-                    onClick={() => toggleMenu('activities')}
-                    className="flex justify-between items-center w-full py-2 text-gray-800 hover:text-black font-medium text-lg uppercase"
-                 >
-                    Shop By Activity
-                    <span className="text-xl">{expandedMenu['activities'] ? '-' : '+'}</span>
-                 </button>
-                 {expandedMenu['activities'] && (
-                     <div className="pl-4 space-y-2 pb-2 mt-2 bg-gray-50 rounded-lg p-2 max-h-60 overflow-y-auto">
-                         {[
-                          "Sorting & Placing",
-                          "Matching & Recognizing",
-                          "Tracing & Pre-Writing",
-                          "Lacing & Beading",
-                          "Puzzling & Patterning",
-                          "Counting & Stacking",
-                          "Spelling & Storytelling",
-                          "Sensory Touch & Feel",
-                          "Practical Life Skills",
-                          "Letter & Language Basics"
-                        ].map((activity) => (
-                           <Link 
-                            key={activity}
-                            to={`/collections/all?activity=${encodeURIComponent(activity)}`}
-                            onClick={toggleNavDrawer}
-                            className="block text-sm text-gray-600 hover:text-primary py-1 border-b border-gray-200 last:border-0"
-                          >
-                            {activity}
-                          </Link>
-                        ))}
-                     </div>
-                 )}
-             </div>
-
-            {/* Mobile Shop All */}
-            <div className="border-b border-gray-100 pb-2">
-                <Link 
-                  to="/collections/all"
-                  onClick={toggleNavDrawer}
-                  className="block py-2 text-gray-800 hover:text-black font-medium text-lg uppercase"
-                >
-                  Shop All
-                </Link>
-            </div>
-
-          </nav>
-        </div>
+        <input
+          aria-label="Search kits"
+          placeholder="Search by name, skill or kit code"
+          autoFocus
+          value={term}
+          onChange={(e) => setTerm(e.target.value)}
+        />
+        <button aria-label="Search all" className="btn">
+          <LuSearch />
+        </button>
+      </form>
+      {term.trim() && !results.length && <p>No matches. Try “trace” or “colours”.</p>}
+      <div className="quick-links">
+        {results.map((k) => (
+          <Link key={k._id || k.code} to={detail(k)}>
+            {k.title}
+            <small>{k.code}</small>
+          </Link>
+        ))}
+        {!term.trim() && (
+          <Link to="/collections/all">
+            Browse all kits <LuArrowRight />
+          </Link>
+        )}
       </div>
+    </Modal>
+  );
+}
+function Menu({ type }) {
+  const { kits } = useShop();
+  if (type === "age")
+    return (
+      <div className="quick-links">
+        {ages.map((a) => (
+          <Link key={a} to={shop("age", a)}>
+            {a} <LuArrowRight />
+          </Link>
+        ))}
+      </div>
+    );
+  return (
+    <div className="quick-links">
+      <Link to="/collections/all">
+        <b>Shop all kits</b>
+        <LuArrowRight />
+      </Link>
+      {adventures.map((a, i) => (
+        <Link key={a} to={shop("adventure", a)}>
+          <Art n={i + 4} />
+          {a}
+        </Link>
+      ))}
+      <Link to={shop("sort", "newest")}>
+        New arrivals <LuArrowRight />
+      </Link>
+      {["skills", "activities"].map((key) => (
+        <details key={key}>
+          <summary>Shop by {key === "skills" ? "skill" : "activity"}</summary>
+          {[...new Set(kits.flatMap((k) => k[key] || []))].map((v) => (
+            <Link key={v} to={shop(key === "skills" ? "skill" : "activity", v)}>
+              {v}
+            </Link>
+          ))}
+        </details>
+      ))}
+    </div>
+  );
+}
+export default function Navbar() {
+  const { user } = useSelector((s) => s.auth);
+  const count = useSelector((s) => s.cart.products.reduce((n, p) => n + p.quantity, 0));
+  const { panel, setPanel, list } = useShop();
+  const nav = useRef();
+  useEffect(() => {
+    function outside(e) {
+      if (e.key === "Escape" || (e.type === "pointerdown" && !nav.current?.contains(e.target)))
+        setPanel("");
+    }
+    if (panel === "shop" || panel === "age") {
+      document.addEventListener("pointerdown", outside);
+      document.addEventListener("keydown", outside);
+    }
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", outside);
+    };
+  }, [panel, setPanel]);
+  const links = (
+    <>
+      <Link to="/worksheets">Worksheets</Link>
+      <Link to="/schools">
+        For Schools{Object.keys(list).length > 0 ? " (" + Object.keys(list).length + ")" : ""}
+      </Link>
+      <Link to="/about">Our Story</Link>
     </>
   );
-};
-
-export default Navbar;
+  return (
+    <header>
+      <div className="promo">
+        <LuGift />
+        Two practice worksheets included with every kit
+      </div>
+      <div className="wrap nav-bar">
+        <button aria-label="Open menu" className="icon hamburger" onClick={() => setPanel("menu")}>
+          <LuMenu />
+        </button>
+        <Brand />
+        <nav ref={nav}>
+          {["shop", "age"].map((t) => (
+            <div className="nav-menu" key={t}>
+              <button aria-expanded={panel === t} onClick={() => setPanel(panel === t ? "" : t)}>
+                {t === "shop" ? "Shop Kits" : "Shop by Age"} <LuChevronDown />
+              </button>
+              {panel === t && (
+                <div className="drop">
+                  <Menu type={t} />
+                </div>
+              )}
+            </div>
+          ))}
+          {links}
+        </nav>
+        <div className="tools">
+          <button className="icon" aria-label="Search" onClick={() => setPanel("search")}>
+            <LuSearch />
+          </button>
+          <Link aria-label="My account" className="icon account" to={user ? "/profile" : "/login"}>
+            <LuUserRound />
+          </Link>
+          <button
+            className="icon bag"
+            aria-label={"Shopping cart, " + count + " items"}
+            onClick={() => setPanel("cart")}
+          >
+            <LuShoppingBag />
+            <span>{count}</span>
+          </button>
+        </div>
+      </div>
+      {panel === "menu" && (
+        <Modal side title="Menu" close={() => setPanel("")}>
+          <div className="quick-links">
+            <details>
+              <summary>Shop Kits</summary>
+              <Menu type="shop" />
+            </details>
+            <details>
+              <summary>Shop by Age</summary>
+              <Menu type="age" />
+            </details>
+            {links}
+            <Link to={user ? "/profile" : "/login"}>My account</Link>
+            {user?.role === "admin" && <Link to="/admin">Admin dashboard</Link>}
+          </div>
+        </Modal>
+      )}
+      {panel === "search" && <Search />}
+    </header>
+  );
+}

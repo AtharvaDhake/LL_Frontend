@@ -1,66 +1,79 @@
-import React, { useEffect } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import UserLayout from './components/Layout/UserLayout';
-import Home from './components/Pages/Home';
-import { Toaster } from 'sonner';
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Profile from "./pages/Profile";
-import CollectionPage from "./pages/NewCollectionPage";
-import ProductDetails from "./components/Products/ProductDetails";
-import Checkout from "./components/Cart/Checkout";
-import OrderConfirmationPage from "./pages/OrderConfirmationPage";
-import OrderDetailsPage from "./pages/OrderDetailsPage";
-import AdminLayout from "./components/Admin/AdminLayout";
-import AdminHomePage from "./pages/Admin/AdminHomePage";
-import UserManagement from "./pages/Admin/UserManagement";
-import ProductManagement from "./pages/Admin/ProductManagement";
-import EditProductPage from "./pages/Admin/EditProductPage";
-import CreateProductPage from "./pages/Admin/CreateProductPage";
-import OrderManagement from "./pages/Admin/OrderManagement";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchCart } from "./redux/slice/cartSlice";
-import ScrollToTop from "./components/Common/ScrollToTop";
-
-const App = () => {
-    const dispatch = useDispatch();
-    const { user, guestId } = useSelector((state) => state.auth);
-
-    useEffect(() => {
-        const userId = user ? user._id : null;
-        dispatch(fetchCart({ userId, guestId }));
-    }, [dispatch, user, guestId]);
-
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
+import { useSelector, useDispatch } from "react-redux";
+import { logout } from "./redux/slice/authSlice";
+import UserLayout from "./components/Layout/UserLayout";
+import Home from "./components/Pages/Home";
+import { Notice } from "./components/UI";
+const Collection = lazy(() => import("./pages/NewCollectionPage"));
+const Details = lazy(() => import("./components/Products/ProductDetails"));
+const Login = lazy(() => import("./pages/Login"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Checkout = lazy(() => import("./components/Cart/Checkout"));
+const Order = lazy(() => import("./pages/OrderDetailsPage"));
+const Info = lazy(() => import("./pages/Info"));
+const Admin = lazy(() => import("./components/Admin/AdminLayout"));
+function Private({ admin }) {
+  const user = useSelector((s) => s.auth.user);
+  const location = useLocation();
+  if (!user)
+    return <Navigate replace to="/login" state={{ from: location.pathname + location.search }} />;
+  if (admin && user.role !== "admin") return <Navigate replace to="/profile" />;
+  return <Outlet />;
+}
+function Navigation() {
+  const { pathname, hash } = useLocation();
+  const dispatch = useDispatch();
+  useEffect(() => {
+    const end = () => dispatch(logout(true));
+    window.addEventListener("session-ended", end);
+    return () => window.removeEventListener("session-ended", end);
+  }, [dispatch]);
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+    const page = pathname.split("/")[1];
+    document.title = page
+      ? page[0].toUpperCase() + page.slice(1).replaceAll("-", " ") + " • Learning Lounge"
+      : "Learning Lounge • Little Hands at Work";
+  }, [pathname, hash]);
   return (
-      <BrowserRouter
-        future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
-      >
-        <ScrollToTop />
-        <Toaster position="top-right" />
-        <Routes>
-          <Route path="/" element={<UserLayout />}>
-            <Route index element={<Home />} />
-            <Route path="login" element={<Login />} />
-            <Route path="register" element={<Register />} />
-            <Route path="profile" element={<Profile />} />
-            <Route path="collections/:collection" element={<CollectionPage />} />
-            <Route path="product/:id" element={<ProductDetails />} />
-            <Route path="checkout" element={<Checkout />} />
-            <Route path="order-confirmation" element={<OrderConfirmationPage />} />
-            <Route path="order/:id" element={<OrderDetailsPage />} />
-          </Route>
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminHomePage />} />
-            <Route path="users" element={<UserManagement />} />
-            <Route path="products" element={<ProductManagement />} />
-            <Route path="products/create" element={<CreateProductPage />} />
-            <Route path="products/:id/edit" element={<EditProductPage />} />
-            <Route path="orders" element={<OrderManagement />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+    <Routes>
+      <Route element={<UserLayout />}>
+        <Route index element={<Home />} />
+        <Route path="login" element={<Login key="login" />} />
+        <Route path="register" element={<Login key="register" register />} />
+        <Route path="collections/:collection" element={<Collection />} />
+        <Route path="product/:id" element={<Details />} />
+        {["schools", "about", "support", "worksheets"].map((path) => (
+          <Route key={path} path={path} element={<Info page={path} />} />
+        ))}
+        <Route element={<Private />}>
+          <Route path="profile" element={<Profile />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="order-confirmation" element={<Order confirmed />} />
+          <Route path="order/:id" element={<Order />} />
+        </Route>
+        <Route path="*" element={<Notice title="Page not found" />} />
+      </Route>
+      <Route element={<Private admin />}>
+        <Route path="/admin/*" element={<Admin />} />
+      </Route>
+    </Routes>
   );
-};
-
-
-export default App;
+}
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Suspense
+        fallback={
+          <p className="wrap block-space" role="status">
+            Loading…
+          </p>
+        }
+      >
+        <Navigation />
+      </Suspense>
+    </BrowserRouter>
+  );
+}

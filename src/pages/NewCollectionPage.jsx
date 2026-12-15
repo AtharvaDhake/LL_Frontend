@@ -1,121 +1,150 @@
+import { useState } from "react";
+import { useSearchParams, Link } from "react-router-dom";
+import { LuSlidersHorizontal } from "react-icons/lu";
+import { adventures, matches, useShop, ages } from "../catalog";
+import { KitGrid, Modal, Notice } from "../components/UI";
 
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { useParams, useSearchParams } from "react-router-dom";
-import ProductGrid from "../components/Products/ProductGrid";
-import FilterSidebar from "../components/Products/FilterSidebar";
-import SortOptions from "../components/Products/SortOptions";
-import { fetchProducts } from "../redux/slice/productSlice";
-import Breadcrumb from "../components/Common/Breadcrumb";
-import { ProductGridSkeleton } from "../components/Common/SkeletonLoader";
-
-const CollectionPage = () => {
-    const { collection } = useParams();
-    const [searchParams] = useSearchParams();
-    const dispatch = useDispatch();
-    const { products, loading, error } = useSelector((state) => state.products);
-    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
-    useEffect(() => {
-        const params = Object.fromEntries([...searchParams]);
-        
-        // Construct filters object
-        const filters = {
-             collection,
-             page: params.page || 1,
-             limit: params.limit || 50,
-             sort: params.sort,
-             search: params.search,
-             minPrice: params.minPrice,
-             maxPrice: params.maxPrice,
-             skill: params.skill, 
-             age: params.age,
-             activity: params.activity,
-             brand: params.brand,
-             category: params.category 
-        };
-
-        dispatch(fetchProducts(filters));
-    }, [collection, searchParams, dispatch]);
-
-    const toggleSidebar = () => {
-        setIsSidebarOpen(!isSidebarOpen);
-    }
-
-    return (
-        <div className="flex flex-col min-h-screen bg-gray-50 font-sans">
-            {/* Hero / Header Section */}
-            <div className="bg-white shadow-sm py-10 px-4 sm:px-6 lg:px-8 mb-8">
-                <div className="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center">
-                    <div>
-                        <h1 className="text-4xl lg:text-5xl font-extrabold text-gray-900 capitalize tracking-tight">
-                            {collection === 'all' ? 'All Collections' : collection}
-                        </h1>
-                        <p className="mt-3 text-base text-gray-500 max-w-2xl">
-                            Explore our curated selection designed to spark creativity and learning.
-                        </p>
-                    </div>
-                     {/* Mobile Filter Toggle */}
-                    <button 
-                        className="mt-4 sm:mt-0 lg:hidden flex items-center gap-2 bg-black text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition shadow-md"
-                        onClick={toggleSidebar}
-                    >
-                         {isSidebarOpen ? "Close Filters" : "Filter Products"}
-                    </button>
-                </div>
-            </div>
-
-            <main className="flex-1 w-full px-4 sm:px-6 lg:px-8 pb-12">
-                <div className="flex flex-col lg:flex-row gap-8 relative items-start max-w-[1920px] mx-auto">
-                    
-                    {/* Sidebar - Desktop: Sticky, Mobile: Modal/Overlay logic could be improved but keeping simple toggle for now */}
-                    <aside className={`lg:w-64 flex-shrink-0 transition-all duration-300 ${isSidebarOpen ? "block" : "hidden lg:block"}`}>
-                        <div className="sticky top-6">
-                             <FilterSidebar />
-                        </div>
-                    </aside>
-
-                    {/* Main Content Area */}
-                    <div className="flex-1 w-full">
-                        {/* Breadcrumb */}
-                        <Breadcrumb items={[
-                            { label: 'Collections', link: '/collections/all' },
-                            { label: collection === 'all' ? 'All Products' : collection }
-                        ]} />
-
-                        {/* Toolbar: Sort & Count */}
-                        <div className="flex justify-between items-center mb-6 bg-white p-3 rounded-lg shadow-sm border border-gray-100">
-                             <p className="text-sm text-gray-500 font-medium pl-2">
-                                Showing <span className="text-gray-900 font-bold">{products.length}</span> results
-                             </p>
-                             <div className="flex items-center gap-2">
-                                <span className="text-sm text-gray-500 hidden sm:inline">Sort by:</span>
-                                <SortOptions />
-                             </div>
-                        </div>
-
-                        {/* Product Grid */}
-                        <div className="min-h-[400px]">
-                            {loading ? (
-                                <ProductGridSkeleton count={8} />
-                            ) : error ? (
-                                <div className="bg-red-50 border border-red-200 text-red-600 p-4 rounded-lg text-center">
-                                    <p>Error loading products: {error}</p>
-                                </div>
-                            ) : products.length === 0 ? (
-                                <div className="text-center py-20 bg-white rounded-xl border border-dashed border-gray-300">
-                                    <h3 className="mt-2 text-lg font-medium text-gray-900">No products found</h3>
-                                    <p className="mt-1 text-sm text-gray-500">Try adjusting your search or filter to find what you're looking for.</p>
-                                </div>
-                            ) : (
-                                <ProductGrid products={products} />
-                            )}
-                        </div>
-                    </div>
-                </div>
-            </main>
-        </div>
+export default function Collection() {
+  const { kits, status, reload } = useShop();
+  const [params, set] = useSearchParams();
+  const [open, setOpen] = useState(false);
+  const get = (k) => params.get(k) || "";
+  const unique = (key) => [...new Set(kits.flatMap((k) => k[key] || []))];
+  const filters = [
+    ["adventure", "Adventure", adventures],
+    ["age", "Age group", [...new Set([...ages, ...unique("ages")])]],
+    ["skill", "Skill", unique("skills")],
+    ["activity", "Activity", unique("activities")],
+  ];
+  const search = get("search"),
+    sort = get("sort");
+  const items = kits.filter(
+    (k) =>
+      matches(k, search) &&
+      (!get("adventure") || k.adventure === get("adventure")) &&
+      ["age", "skill", "activity"].every(
+        (f) =>
+          !get(f) ||
+          get(f)
+            .split(",")
+            .some((v) => k[f === "activity" ? "activities" : f + "s"]?.includes(v)),
+      ) &&
+      (!get("minPrice") || k.price >= +get("minPrice")) &&
+      (!get("maxPrice") || k.price <= +get("maxPrice")),
+  );
+  if (sort.startsWith("price"))
+    items.sort((a, b) =>
+      a.price == null
+        ? 1
+        : b.price == null
+          ? -1
+          : (a.price - b.price) * (sort === "price_desc" ? -1 : 1),
     );
-};
-
-export default CollectionPage;
+  if (sort.startsWith("name"))
+    items.sort((a, b) => a.title.localeCompare(b.title) * (sort === "name_desc" ? -1 : 1));
+  if (sort === "newest") items.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+  function update(fields) {
+    const p = new URLSearchParams(params);
+    for (const [key, value] of Object.entries(fields)) value ? p.set(key, value) : p.delete(key);
+    p.delete("page");
+    set(p);
+  }
+  const panel = (
+    <div className="filters">
+      {filters.map(([key, title, values]) => (
+        <label key={key}>
+          {title}
+          <select value={get(key)} onChange={(e) => update({ [key]: e.target.value })}>
+            <option value="">All</option>
+            {values.map((v) => (
+              <option key={v}>{v}</option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <form
+        key={get("minPrice") + "-" + get("maxPrice")}
+        onSubmit={(e) => {
+          e.preventDefault();
+          update(Object.fromEntries(new FormData(e.currentTarget)));
+        }}
+      >
+        <label>Price range (₹)</label>
+        <div className="price-range">
+          {["min", "max"].map((v) => (
+            <input
+              key={v}
+              name={v + "Price"}
+              type="number"
+              min="0"
+              placeholder={v}
+              aria-label={v + " price"}
+              defaultValue={get(v + "Price")}
+            />
+          ))}
+        </div>
+        <button className="text-link">Apply price</button>
+      </form>
+      <button onClick={() => set({})} className="text-link">
+        Clear all filters
+      </button>
+    </div>
+  );
+  return (
+    <section className="wrap block-space">
+      <Link className="text-link" to="/">
+        Home
+      </Link>
+      <h1>
+        {search
+          ? "Results for “" + search + "”"
+          : get("adventure") || get("age") || (sort === "newest" ? "New arrivals" : "All learning kits")}
+      </h1>
+      <div className="spread results-bar">
+        <button className="btn outline filter-button" onClick={() => setOpen(true)}>
+          <LuSlidersHorizontal />
+          Filters
+        </button>
+        <b aria-live="polite">{items.length} kits</b>
+        <select value={sort} aria-label="Sort kits" onChange={(e) => update({ sort: e.target.value })}>
+          <option value="">Catalog order</option>
+          <option value="newest">Newest first</option>
+          <option value="price_asc">Price, low to high</option>
+          <option value="price_desc">Price, high to low</option>
+          <option value="name_asc">Name, A–Z</option>
+          <option value="name_desc">Name, Z–A</option>
+        </select>
+      </div>
+      {status === "offline" && (
+        <p role="status">
+          Showing the printed catalog. Live prices are unavailable.{" "}
+          <button className="text-link" onClick={reload}>
+            Retry
+          </button>
+        </p>
+      )}
+      <div className="collection">
+        <aside>{panel}</aside>
+        {open && (
+          <Modal side title="Filter kits" close={() => setOpen(false)}>
+            {panel}
+            <button className="btn wide" onClick={() => setOpen(false)}>
+              View {items.length} kits
+            </button>
+          </Modal>
+        )}
+        {items.length ? (
+          <KitGrid items={items} />
+        ) : status === "loading" ? (
+          <p>Loading kits…</p>
+        ) : (
+          <Notice title="No kits match your filters">
+            <button className="btn" onClick={() => set({})}>
+              Show all kits
+            </button>
+          </Notice>
+        )}
+      </div>
+    </section>
+  );
+}

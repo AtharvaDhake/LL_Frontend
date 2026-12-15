@@ -2,12 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React</title>
+    <title>Learning Lounge • Little Hands at Work</title>
+    <meta
+      name="description"
+      content="Explore wooden learning kits with two practice worksheets for hands-on play at home and in the classroom."
+    />
+    <meta name="theme-color" content="#fff9eb" />
+    <link rel="icon" href="/logo.jpg" />
+    <script>
+      if (location.pathname === "/") {
+        const hero = document.createElement("link");
+        hero.rel = "preload";
+        hero.as = "image";
+        hero.imageSrcset = "/play-720.webp 720w, /play-1380.webp 1380w";
+        hero.imageSizes = "(max-width: 760px) 94vw, 52vw";
+        hero.fetchPriority = "high";
+        document.head.append(hero);
+      }
+    </script>
+    <link
+      rel="preload"
+      href="/fonts/poppins-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/dm-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
     <div id="root"></div>

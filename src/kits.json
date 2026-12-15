@@ -1,0 +1,632 @@
+[
+  {
+    "code": "LLG13",
+    "title": "I Know Colours",
+    "adventure": "Colours & Patterns",
+    "question": "What else is orange?",
+    "idea": "Place a colour card in the stand. Invite children to find a matching object in the room and bring it over.",
+    "learn": [
+      "Colour recognition",
+      "Describing objects"
+    ],
+    "worksheets": [
+      "Pip’s paint party",
+      "Pip’s colour studio"
+    ]
+  },
+  {
+    "code": "LLG15",
+    "title": "Seriate Me Ordering by Size",
+    "adventure": "Colours & Patterns",
+    "question": "Which mushroom is the smallest?",
+    "idea": "Line up the mushrooms from smallest to biggest. Take one away and ask a child to put it back in its place.",
+    "learn": [
+      "Comparing sizes",
+      "Putting things in order"
+    ],
+    "worksheets": [
+      "The tiny parade",
+      "The bear family moves in"
+    ]
+  },
+  {
+    "code": "LLG16",
+    "title": "Follow Me Patterns",
+    "adventure": "Colours & Patterns",
+    "question": "What comes next?",
+    "idea": "Start a pattern with two colours. Pause after the third ball. Ask a child to choose the next colour and explain why.",
+    "learn": [
+      "Spotting patterns",
+      "Predicting what comes next"
+    ],
+    "worksheets": [
+      "The pattern parade",
+      "The robot’s secret code"
+    ]
+  },
+  {
+    "code": "LLE01A",
+    "title": "Trace Me Pre-Writing Skills",
+    "adventure": "My First Strokes",
+    "question": "Trace the trail.",
+    "idea": "Have one child trace a zigzag on the board while a partner copies it in the air. Then swap roles.",
+    "learn": [
+      "Pencil control",
+      "Hand–eye coordination"
+    ],
+    "worksheets": [
+      "Pip’s flight school",
+      "Pip’s rainy window"
+    ]
+  },
+  {
+    "code": "LLE01C",
+    "title": "Trace Me Numbers",
+    "adventure": "My First Strokes",
+    "question": "Can you trace 3 and clap three times?",
+    "idea": "Call out a number. One child traces it while a partner taps out the same number of beats. Swap roles.",
+    "learn": [
+      "Writing numbers",
+      "Counting aloud"
+    ],
+    "worksheets": [
+      "A counting picnic",
+      "The lift to the moon"
+    ]
+  },
+  {
+    "code": "LLE01B",
+    "title": "Trace Me Capital Letters",
+    "adventure": "My First Strokes",
+    "question": "Which letter starts your name?",
+    "idea": "Write each child’s name on a card. Ask them to find the first letter on the board and trace it.",
+    "learn": [
+      "Recognising capital letters",
+      "Letter formation"
+    ],
+    "worksheets": [
+      "The capital letter club",
+      "The sign painter"
+    ]
+  },
+  {
+    "code": "LLE01D",
+    "title": "Trace Me Small Letters",
+    "adventure": "My First Strokes",
+    "question": "Can you trace the letters?",
+    "idea": "Write a short word in small letters. Ask a child to find each letter on the boards and trace it in order.",
+    "learn": [
+      "Recognising lowercase letters",
+      "Pencil control"
+    ],
+    "worksheets": [
+      "Pip’s tiny labels",
+      "The letter laundry"
+    ]
+  },
+  {
+    "code": "LLE01E",
+    "title": "Trace Me Hindi 1",
+    "adventure": "My First Strokes",
+    "question": "Can you trace both vowels?",
+    "idea": "Say anaar and aam slowly. Ask children to listen for the first sound and trace the vowel that goes with it.",
+    "learn": [
+      "Hindi vowel sounds",
+      "Letter formation"
+    ],
+    "worksheets": [
+      "A vowel picnic",
+      "Hindi vowel workshop"
+    ]
+  },
+  {
+    "code": "LLE01F",
+    "title": "Trace Me Hindi 2",
+    "adventure": "My First Strokes",
+    "question": "Which letter starts kamal?",
+    "idea": "Show the lotus and say kamal. Trace the first letter together. What other words start with that sound?",
+    "learn": [
+      "Hindi consonants",
+      "Listening for initial sounds"
+    ],
+    "worksheets": [
+      "Letters in the garden",
+      "Hindi letter repair shop"
+    ]
+  },
+  {
+    "code": "LLE02",
+    "title": "Touch N Feel Me Letters",
+    "adventure": "My First Strokes",
+    "question": "Which letter feels like a winding path?",
+    "idea": "Give a child two letter cards. Ask them to close their eyes and feel for the curves of S. Let them look to check.",
+    "learn": [
+      "Recognising letters by touch",
+      "Straight and curved lines"
+    ],
+    "worksheets": [
+      "The mystery letter bag",
+      "The letter museum"
+    ]
+  },
+  {
+    "code": "LLE04",
+    "title": "Match My Picture",
+    "adventure": "The World of Words",
+    "question": "Which two words start with A?",
+    "idea": "Say apple and aeroplane. Ask a child to find the letter both words start with and place it beside the pictures.",
+    "learn": [
+      "Letter recognition",
+      "Vocabulary"
+    ],
+    "worksheets": [
+      "Pip’s picture album",
+      "The picture post office"
+    ]
+  },
+  {
+    "code": "LLE07",
+    "title": "Story Time Picture Sequences",
+    "adventure": "The World of Words",
+    "question": "What happened before the snowman melted?",
+    "idea": "Mix up the four pictures. Let children put them in order and tell the story. Ask what might happen next.",
+    "learn": [
+      "Sequencing events",
+      "Storytelling"
+    ],
+    "worksheets": [
+      "The melting snowman",
+      "The wind stole my hat!"
+    ]
+  },
+  {
+    "code": "LLE09",
+    "title": "Match Me Lowercase Letters",
+    "adventure": "The World of Words",
+    "question": "What sound do fox and fire start with?",
+    "idea": "Say fox and fire together. Ask a child to place the small letter f beside the pictures and think of another f word.",
+    "learn": [
+      "Hearing initial sounds",
+      "Matching letters to pictures"
+    ],
+    "worksheets": [
+      "Little sounds, little letters",
+      "The whispering woods"
+    ]
+  },
+  {
+    "code": "LLE08",
+    "title": "Match Me Capital Letters",
+    "adventure": "The World of Words",
+    "question": "Cat, car… what else starts with C?",
+    "idea": "Put C in the stand. Mix the cat and car cards with other pictures. Ask a child to find both C words.",
+    "learn": [
+      "Capital letter recognition",
+      "Matching words to letters"
+    ],
+    "worksheets": [
+      "The big letter hunt",
+      "The night train"
+    ]
+  },
+  {
+    "code": "LLG17",
+    "title": "Match My Letter Uppercase & Lowercase",
+    "adventure": "The World of Words",
+    "question": "Can you help big A find little a?",
+    "idea": "Hand out one letter per child. Ask children to find the other form of their letter, then show the pair to the class.",
+    "learn": [
+      "Matching letter cases",
+      "Visual comparison"
+    ],
+    "worksheets": [
+      "Find my little twin",
+      "The castle with two gates"
+    ]
+  },
+  {
+    "code": "LLE10A",
+    "title": "Spell Me 1",
+    "adventure": "The World of Words",
+    "question": "Can you spell BED?",
+    "idea": "Show the bed picture. Say the word slowly and ask children to choose a letter for each sound. Read the word together.",
+    "learn": [
+      "Hearing sounds in words",
+      "Building words"
+    ],
+    "worksheets": [
+      "Pip’s word shop",
+      "The rhyme boat"
+    ]
+  },
+  {
+    "code": "LLE10B",
+    "title": "Spell Me 2",
+    "adventure": "The World of Words",
+    "question": "Which letter is missing from bite?",
+    "idea": "Cover the third letter on the bite card. Say the word together. Let a child name the missing letter and check.",
+    "learn": [
+      "Spelling",
+      "Letter order"
+    ],
+    "worksheets": [
+      "The missing letter shop",
+      "The silent e magic show"
+    ]
+  },
+  {
+    "code": "LLE10C",
+    "title": "Spell Me 3",
+    "adventure": "The World of Words",
+    "question": "Which letter goes in the middle of pan?",
+    "idea": "Show the pan picture and set out p and n. Give two choices for the middle sound. Read the completed word.",
+    "learn": [
+      "Vowel sounds",
+      "Blending sounds"
+    ],
+    "worksheets": [
+      "Vowel detectives",
+      "The vowel orchestra"
+    ]
+  },
+  {
+    "code": "LLG20",
+    "title": "Spell Me 4 Hindi",
+    "adventure": "The World of Words",
+    "question": "Can you change ka to kaa?",
+    "idea": "Show children the letter for ka. Ask them to add the matra to make kaa. Say both sounds together.",
+    "learn": [
+      "Recognising matras",
+      "Building Hindi syllables"
+    ],
+    "worksheets": [
+      "Make the sound longer",
+      "The Hindi sound café"
+    ]
+  },
+  {
+    "code": "LLG19",
+    "title": "Read Me Hindi Vowels",
+    "adventure": "The World of Words",
+    "question": "Which vowel starts aam?",
+    "idea": "Say aam and anaar. Have children pick up the matching vowel for each word and hold the two side by side.",
+    "learn": [
+      "Hindi vowel recognition",
+      "Listening for different sounds"
+    ],
+    "worksheets": [
+      "The vowel bingo game",
+      "The vowel funfair"
+    ]
+  },
+  {
+    "code": "LLN01",
+    "title": "Touch N Feel Me Numbers",
+    "adventure": "Numbers & Everyday Skills",
+    "question": "Can you find 5 by touch?",
+    "idea": "Let a child explore the 5 and 7 cards. With eyes closed, can they tell the numbers apart? Ask what felt different.",
+    "learn": [
+      "Recognising numerals by touch",
+      "Comparing shapes"
+    ],
+    "worksheets": [
+      "Pip’s number bag",
+      "Pip’s number lab"
+    ]
+  },
+  {
+    "code": "LLN03",
+    "title": "Count Me",
+    "adventure": "Numbers & Everyday Skills",
+    "question": "Can you give Pip five cupcakes?",
+    "idea": "Open a pretend bakery. One child holds up a number and a partner counts out that many cupcakes for the order.",
+    "learn": [
+      "Counting objects",
+      "Matching numbers to amounts"
+    ],
+    "worksheets": [
+      "Pip’s cupcake shop",
+      "The fireflies come out"
+    ]
+  },
+  {
+    "code": "LLG26",
+    "title": "I Can Do It Everyday Fastenings",
+    "adventure": "Numbers & Everyday Skills",
+    "question": "Can you fasten this button?",
+    "idea": "Show how to slip the button through the hole. Let each child undo it and try again on their own.",
+    "learn": [
+      "Finger control",
+      "Independent dressing"
+    ],
+    "worksheets": [
+      "Ready to get dressed",
+      "Backstage at the puppet show"
+    ]
+  },
+  {
+    "code": "LLN02",
+    "title": "Place My Value Numbers & Quantities",
+    "adventure": "Numbers & Everyday Skills",
+    "question": "How many drums can you count?",
+    "idea": "Ask a child to touch each drum once as they count. Choose the matching number and place it beside the row.",
+    "learn": [
+      "Counting one by one",
+      "Matching numbers to amounts"
+    ],
+    "worksheets": [
+      "Number parking",
+      "Pip’s toy exchange"
+    ]
+  },
+  {
+    "code": "LLG01",
+    "title": "Sort Me 1 Fruits & Vegetables",
+    "adventure": "The World Around Me",
+    "question": "Where do the cherries go?",
+    "idea": "Set up a fruit stall and a vegetable stall. Give each child a card to take to the right stall.",
+    "learn": [
+      "Sorting into groups",
+      "Food vocabulary"
+    ],
+    "worksheets": [
+      "Pip’s little market",
+      "Pip’s picnic kitchen"
+    ]
+  },
+  {
+    "code": "LLG02",
+    "title": "Sort Me 2 Wild & Domestic Animals",
+    "adventure": "The World Around Me",
+    "question": "Does a tiger belong with the wild animals?",
+    "idea": "Begin two groups with a tiger and a horse. Children take turns adding an animal and explaining their choice.",
+    "learn": [
+      "Classifying animals",
+      "Explaining a choice"
+    ],
+    "worksheets": [
+      "The animal parade",
+      "The wildlife newspaper"
+    ]
+  },
+  {
+    "code": "LLG03",
+    "title": "Sort Me 3 Flowers",
+    "adventure": "The World Around Me",
+    "question": "Which flower has more petals?",
+    "idea": "Choose two flower cards. Compare the petals, then sort the rest into flowers with few petals and flowers with many.",
+    "learn": [
+      "Observing details",
+      "Comparing quantities"
+    ],
+    "worksheets": [
+      "Petal detectives",
+      "The flower scientist"
+    ]
+  },
+  {
+    "code": "LLG04",
+    "title": "Sort Me 4 Birds & Insects",
+    "adventure": "The World Around Me",
+    "question": "A ladybird can fly. Is it a bird?",
+    "idea": "Look closely at the ladybird and the kingfisher. Ask which has feathers. Use that clue to sort the cards.",
+    "learn": [
+      "Classifying living things",
+      "Looking for clues"
+    ],
+    "worksheets": [
+      "Wings and little feet",
+      "Tiny neighbours"
+    ]
+  },
+  {
+    "code": "LLG05",
+    "title": "Sort Me 5 Transport",
+    "adventure": "The World Around Me",
+    "question": "Which vehicles travel on water?",
+    "idea": "Pick three places for land, water and air. Ask children to park each vehicle card in the right place.",
+    "learn": [
+      "Grouping vehicles",
+      "Transport vocabulary"
+    ],
+    "worksheets": [
+      "Pip’s travel desk",
+      "The delivery depot"
+    ]
+  },
+  {
+    "code": "LLG06",
+    "title": "Place Me 1 Fruits & Vegetables",
+    "adventure": "The World Around Me",
+    "question": "Where does the apple go?",
+    "idea": "Give a child one fruit and one vegetable. Ask them to name each one and put it in the right basket.",
+    "learn": [
+      "Sorting food",
+      "Matching pieces to a board"
+    ],
+    "worksheets": [
+      "The missing groceries",
+      "The fridge door puzzle"
+    ]
+  },
+  {
+    "code": "LLG08",
+    "title": "Place Me 2 Flowers",
+    "adventure": "The World Around Me",
+    "question": "Can you find the sunflower?",
+    "idea": "Describe a flower without naming it. Let children choose the matching piece and place it on the board.",
+    "learn": [
+      "Listening for clues",
+      "Flower names"
+    ],
+    "worksheets": [
+      "Plant Pip’s garden",
+      "The florist’s window"
+    ]
+  },
+  {
+    "code": "LLG10",
+    "title": "Place Me 3 Transport",
+    "adventure": "The World Around Me",
+    "question": "Where should the helicopter go?",
+    "idea": "Ask children to place the helicopter and the boat. Invite them to explain how a trip in each would feel.",
+    "learn": [
+      "Spatial awareness",
+      "Describing journeys"
+    ],
+    "worksheets": [
+      "Pip goes to school",
+      "The car park mystery"
+    ]
+  },
+  {
+    "code": "LLG07",
+    "title": "Place Me 4 Wild & Domestic Animals",
+    "adventure": "The World Around Me",
+    "question": "Can you help the cow find its home?",
+    "idea": "Choose an animal and make its sound. Ask a child to guess the animal and place it in the matching scene.",
+    "learn": [
+      "Recognising animals",
+      "Matching animals to places"
+    ],
+    "worksheets": [
+      "Who lives here?",
+      "Pip’s wildlife camera"
+    ]
+  },
+  {
+    "code": "LLG11",
+    "title": "Match Me Picture Pairs",
+    "adventure": "Little Thinking Detectives",
+    "question": "Can you find the other watch?",
+    "idea": "Lay three pairs face down. Let children turn over two cards at a time and remember where each picture is.",
+    "learn": [
+      "Visual memory",
+      "Matching pairs"
+    ],
+    "worksheets": [
+      "Pip’s memory game",
+      "The mirror shop"
+    ]
+  },
+  {
+    "code": "LLG12",
+    "title": "Match Me Shadows",
+    "adventure": "Little Thinking Detectives",
+    "question": "Which shadow belongs to the duck?",
+    "idea": "Point out the duck’s beak and tail. Ask a child to find both clues in a shadow, then join the two pieces.",
+    "learn": [
+      "Recognising outlines",
+      "Visual comparison"
+    ],
+    "worksheets": [
+      "Pip’s shadow theatre",
+      "The moonlight stage"
+    ]
+  },
+  {
+    "code": "LLG14",
+    "title": "I Know Shapes",
+    "adventure": "Little Thinking Detectives",
+    "question": "Where can you spot a square?",
+    "idea": "Show the square card. Ask children to find another square in the classroom and count its sides together.",
+    "learn": [
+      "Shape recognition",
+      "Describing shapes"
+    ],
+    "worksheets": [
+      "The shape playground",
+      "The sandwich workshop"
+    ]
+  },
+  {
+    "code": "LLG25B",
+    "title": "Bead Me 1 Shape Patterns",
+    "adventure": "Busy Hands, Clever Fingers",
+    "question": "Which shape will you thread next?",
+    "idea": "Choose a pattern card. Ask a child to name each shape, then thread the beads in the order shown.",
+    "learn": [
+      "Following a sequence",
+      "Hand–eye coordination"
+    ],
+    "worksheets": [
+      "The shape necklace",
+      "Pip’s pattern printer"
+    ]
+  },
+  {
+    "code": "LLG25A",
+    "title": "Bead Me 2 Colour Patterns",
+    "adventure": "Busy Hands, Clever Fingers",
+    "question": "Can you copy the colours?",
+    "idea": "Show a short bead pattern. Let a child copy it on a lace, then compare the two patterns bead by bead.",
+    "learn": [
+      "Colour matching",
+      "Using both hands together"
+    ],
+    "worksheets": [
+      "Pip’s bracelet shop",
+      "The festival lights"
+    ]
+  },
+  {
+    "code": "LLN04",
+    "title": "Ring Me Counting & Stacking",
+    "adventure": "Busy Hands, Clever Fingers",
+    "question": "How many rings go under 5?",
+    "idea": "Place a number card above a peg. Ask a child to count aloud as they add rings. When should they stop?",
+    "learn": [
+      "Counting in order",
+      "Matching numbers to amounts"
+    ],
+    "worksheets": [
+      "The tower repair shop",
+      "The ring relay"
+    ]
+  },
+  {
+    "code": "LLG22A",
+    "title": "Lace Me Pictures",
+    "adventure": "Busy Hands, Clever Fingers",
+    "question": "Can you lace an elephant and a triangle?",
+    "idea": "Start with the triangle. Show how the lace goes in and out. Let children try the same motion on the elephant.",
+    "learn": [
+      "Using both hands together",
+      "Following a path"
+    ],
+    "worksheets": [
+      "Pip’s animal trail",
+      "Pip’s puppet hospital"
+    ]
+  },
+  {
+    "code": "LLG23B",
+    "title": "Lace Me Shapes",
+    "adventure": "Busy Hands, Clever Fingers",
+    "question": "Can you lace an elephant and a triangle?",
+    "idea": "Start with the triangle. Show how the lace goes in and out. Let children try the same motion on the elephant.",
+    "learn": [
+      "Using both hands together",
+      "Following a path"
+    ],
+    "worksheets": [
+      "Around the corners",
+      "The string art studio"
+    ]
+  },
+  {
+    "code": "LLG24C",
+    "title": "Lace Me Advanced",
+    "adventure": "Busy Hands, Clever Fingers",
+    "question": "Can you lace Pip onto her flower?",
+    "idea": "Line up the holes in a butterfly and the flower. Guide the lace through both, then let a child add a second butterfly.",
+    "learn": [
+      "Precise finger movements",
+      "Planning a sequence"
+    ],
+    "worksheets": [
+      "Pip finds a flower",
+      "Behind the puppet curtain"
+    ]
+  }
+]
