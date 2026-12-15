@@ -1,6 +1,14 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+function orderErrorMessage(error) {
+  const data = error.response?.data;
+  const message = typeof data === "string" ? data : data?.message;
+  return typeof message === "string" && message.trim()
+    ? message
+    : "Unable to load order information. Please try again.";
+}
+
 // Async Thunk to fetch user orders
 export const fetchUserOrders = createAsyncThunk(
   "orders/fetchUserOrders",
@@ -16,7 +24,7 @@ export const fetchUserOrders = createAsyncThunk(
       );
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(orderErrorMessage(error));
     }
   },
 );
@@ -36,7 +44,7 @@ export const fetchOrderDetails = createAsyncThunk(
       );
       return response.data;
     } catch (error) {
-      return rejectWithValue(error.response.data);
+      return rejectWithValue(orderErrorMessage(error));
     }
   },
 );
